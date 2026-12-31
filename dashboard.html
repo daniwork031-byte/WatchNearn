@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -20,7 +21,8 @@ h2{font-size:20px;color:#d6b35c;margin:22px 0 15px}
 .video .number{font-size:22px;color:#d6b35c;margin-bottom:10px}
 .video h3{font-size:14px;margin-bottom:8px}
 .video p{font-size:12px;color:#999;margin-bottom:12px}
-.video button{background:#292929;color:#aaa;border:1px solid #444;padding:9px 12px;border-radius:6px;width:100%}
+.video button{background:linear-gradient(110deg,#8d6820,#e5c46d);color:#100d07;border:1px solid #d6b35c;padding:10px 12px;border-radius:6px;width:100%;font-weight:bold;cursor:pointer}
+.video button:active{transform:scale(.97)}
 
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
 .modal-box{
@@ -31,34 +33,17 @@ padding:32px 24px;text-align:center;
 box-shadow:0 0 25px #d6b35c33,0 0 70px #d6b35c18;
 animation:popup .65s ease;
 }
-.modal-box:before{
-content:"";position:absolute;inset:7px;
-border:1px solid #b8954544;border-radius:14px;pointer-events:none;
-}
-@keyframes popup{
-from{opacity:0;transform:translateY(25px) scale(.92)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
+.modal-box:before{content:"";position:absolute;inset:7px;border:1px solid #b8954544;border-radius:14px;pointer-events:none}
+@keyframes popup{from{opacity:0;transform:translateY(25px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}}
 .crown{font-size:24px;color:#e5c46d;letter-spacing:5px;margin-bottom:14px}
 .gift{font-size:55px;display:inline-block;animation:gift 2s ease-in-out infinite}
 @keyframes gift{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
 .modal-box h2{font-size:24px;margin:15px 0 8px;color:#f2d88c}
 .subtitle{font-size:12px;color:#c5aa69;letter-spacing:2px}
-.bonus-amount{
-font-size:58px;font-weight:900;margin:18px 0;
-background:linear-gradient(180deg,#fff1ad,#e5c46d,#a77b25);
--webkit-background-clip:text;background-clip:text;color:transparent;
-filter:drop-shadow(0 0 12px #d6b35c66);
-}
+.bonus-amount{font-size:58px;font-weight:900;margin:18px 0;background:linear-gradient(180deg,#fff1ad,#e5c46d,#a77b25);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 12px #d6b35c66)}
 .bonus-label{font-size:12px;color:#d6b35c;letter-spacing:2px}
 .gold-line{height:1px;width:75%;margin:20px auto;background:linear-gradient(90deg,transparent,#d6b35c,transparent)}
-.modal-box button{
-position:relative;width:100%;padding:16px;margin-top:22px;
-background:linear-gradient(110deg,#8d6820,#f4d77e,#a77b25);
-color:#100d07;border:1px solid #f5df9b;border-radius:9px;
-font-weight:900;font-size:15px;letter-spacing:1px;
-box-shadow:0 5px 25px #d6b35c44;cursor:pointer;
-}
+.modal-box button{position:relative;width:100%;padding:16px;margin-top:22px;background:linear-gradient(110deg,#8d6820,#f4d77e,#a77b25);color:#100d07;border:1px solid #f5df9b;border-radius:9px;font-weight:900;font-size:15px;letter-spacing:1px;box-shadow:0 5px 25px #d6b35c44;cursor:pointer}
 .modal-box button:disabled{opacity:.6}
 .status{color:#e5c46d;font-size:13px;margin-top:13px}
 @media(max-width:350px){.videos{grid-template-columns:1fr}}
@@ -132,14 +117,22 @@ const bonusStatus=document.getElementById("bonusStatus");
 function showVideos(){
 const container=document.getElementById("videos");
 container.innerHTML="";
+
 for(let i=1;i<=20;i++){
 const card=document.createElement("div");
 card.className="video";
+
 card.innerHTML=`
 <div class="number">▶</div>
 <h3>Video ${i}</h3>
-<p>Coming Soon</p>
-<button disabled>LOCKED</button>`;
+<p>Open video page</p>
+<button type="button">OPEN VIDEO</button>
+`;
+
+card.querySelector("button").addEventListener("click",()=>{
+window.location.href="watch.html?video="+i;
+});
+
 container.appendChild(card);
 }
 }
