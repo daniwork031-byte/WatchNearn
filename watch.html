@@ -5,116 +5,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch Video | WatchNearn</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
-background:#080808;
-color:white;
-font-family:Arial,sans-serif;
-padding:18px;
-}
-
-.header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:25px;
-}
-
-.logo{
-font-size:23px;
-font-weight:bold;
-color:#d6b35c;
-}
-
-.back{
-background:#222;
-color:#e5c46d;
-border:1px solid #8d6b2c;
-padding:9px 14px;
-border-radius:7px;
-}
-
-h2{
-color:#e5c46d;
-margin-bottom:15px;
-}
-
-.player{
-background:#151515;
-border:1px solid #8d6b2c;
-border-radius:14px;
-overflow:hidden;
-width:100%;
-max-width:500px;
-margin:0 auto 22px;
-}
-
-video{
-width:100%;
-display:block;
-max-height:75vh;
-background:#000;
-}
-
-.placeholder{
-aspect-ratio:9/16;
-display:flex;
-align-items:center;
-justify-content:center;
-text-align:center;
-padding:20px;
-}
-
-.play-icon{
-font-size:48px;
-color:#d6b35c;
-margin-bottom:12px;
-}
-
-.placeholder p{
-color:#aaa;
-font-size:14px;
-line-height:1.6;
-}
-
-.info{
-background:#151515;
-border:1px solid #333;
-border-radius:12px;
-padding:18px;
-margin-bottom:15px;
-}
-
-.info h3{
-color:#d6b35c;
-margin-bottom:10px;
-}
-
-.info p{
-font-size:14px;
-color:#aaa;
-line-height:1.7;
-}
-
-.notice{
-color:#777;
-font-size:12px;
-line-height:1.6;
-margin-top:18px;
-}
+body{background:#080808;color:white;font-family:Arial,sans-serif;padding:18px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+.logo{font-size:23px;font-weight:bold;color:#d6b35c}
+.back{background:#222;color:#e5c46d;border:1px solid #8d6b2c;padding:9px 14px;border-radius:7px}
+h2{color:#e5c46d;margin-bottom:15px}
+.player{background:#151515;border:1px solid #8d6b2c;border-radius:14px;overflow:hidden;width:100%;max-width:500px;margin:0 auto 22px}
+video{width:100%;display:block;max-height:75vh;background:#000}
+.placeholder{aspect-ratio:9/16;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}
+.placeholder p{color:#aaa;font-size:14px;line-height:1.6}
+.info{background:#151515;border:1px solid #333;border-radius:12px;padding:18px;margin-bottom:15px}
+.info h3{color:#d6b35c;margin-bottom:10px}
+.info p{font-size:14px;color:#aaa;line-height:1.7}
+.reward{display:none;background:linear-gradient(145deg,#211b0d,#090909);border:1px solid #d6b35c;border-radius:14px;padding:22px;text-align:center;margin:20px 0}
+.reward h3{color:#e5c46d;font-size:20px;margin-bottom:12px}
+.amount{font-size:42px;font-weight:bold;color:#e5c46d;margin:12px}
+.collect{width:100%;padding:15px;background:linear-gradient(110deg,#8d6820,#f4d77e,#a77b25);color:#100d07;border:1px solid #f5df9b;border-radius:9px;font-weight:900;font-size:15px;margin-top:12px}
+.collect:disabled{opacity:.6}
+.status{color:#e5c46d;font-size:13px;margin-top:12px}
+.notice{color:#777;font-size:12px;line-height:1.6;margin-top:18px}
 </style>
 </head>
-
 <body>
 
 <div class="header">
 <div class="logo">WatchNearn</div>
-<button class="back" onclick="location.href='dashboard.html'">
-← Dashboard
-</button>
+<button class="back" onclick="location.href='dashboard.html'">← Dashboard</button>
 </div>
 
 <h2 id="videoTitle">Video 1</h2>
@@ -126,26 +44,63 @@ margin-top:18px;
 <p id="videoInfo">Loading video...</p>
 </div>
 
-<p class="notice">
-WatchNearn Promotional Videos
-</p>
+<div class="reward" id="rewardBox">
+<h3>✓ VIDEO COMPLETED</h3>
+<p>Congratulations! Your reward is ready.</p>
+<div class="amount">$10</div>
+<p>VIDEO REWARD</p>
+<button class="collect" id="collectBtn">✦ COLLECT $10 ✦</button>
+<div class="status" id="rewardStatus"></div>
+</div>
 
-<script>
-const params=new URLSearchParams(window.location.search);
+<p class="notice">WatchNearn Promotional Videos</p>
+
+<script type="module">
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+getFirestore,doc,getDoc,updateDoc,increment
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+authDomain: "watchnearn-6dfea.firebaseapp.com",
+projectId: "watchnearn-6dfea",
+storageBucket: "watchnearn-6dfea.firebasestorage.app",
+messagingSenderId: "346155644974",
+appId: "1:346155644974:web:614fae08e29e19692487bf",
+measurementId: "G-5GT4ZQJ8P5"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+const params=new URLSearchParams(location.search);
 const videoNumber=parseInt(params.get("video"))||1;
 
 const title=document.getElementById("videoTitle");
 const player=document.getElementById("videoPlayer");
 const info=document.getElementById("videoInfo");
+const rewardBox=document.getElementById("rewardBox");
+const collectBtn=document.getElementById("collectBtn");
+const rewardStatus=document.getElementById("rewardStatus");
+
+let currentUser=null;
+let videoEnded=false;
+let userRef=null;
 
 if(videoNumber>=1 && videoNumber<=20){
-
 title.textContent="Video "+videoNumber;
 
 if(videoNumber===1){
 
 const video=document.createElement("video");
-
 video.controls=true;
 video.playsInline=true;
 video.preload="metadata";
@@ -159,34 +114,87 @@ player.appendChild(video);
 
 info.textContent="Product Promotional Video 1";
 
-}else{
+video.addEventListener("ended",()=>{
+videoEnded=true;
+rewardBox.style.display="block";
+rewardBox.scrollIntoView({behavior:"smooth",block:"center"});
+});
 
+}else{
 player.innerHTML=`
 <div class="placeholder">
-<div>
-<div class="play-icon">▶</div>
-<p>Video Coming Soon</p>
-<p>New promotional content will be available here.</p>
-</div>
-</div>
-`;
-
+<div><p>Video Coming Soon</p></div>
+</div>`;
 info.textContent="Video "+videoNumber+" is coming soon.";
-
 }
-
 }else{
-
 title.textContent="Video Not Found";
-
-player.innerHTML=`
-<div class="placeholder">
-<p>Invalid video number.</p>
-</div>
-`;
-
-info.textContent="Please return to the dashboard.";
+player.innerHTML='<div class="placeholder"><p>Invalid video number.</p></div>';
+info.textContent="Please return to dashboard.";
 }
+
+onAuthStateChanged(auth,async(user)=>{
+if(!user){
+location.replace("login.html");
+return;
+}
+
+currentUser=user;
+userRef=doc(db,"users",user.uid);
+
+try{
+const snapshot=await getDoc(userRef);
+if(!snapshot.exists())return;
+
+const data=snapshot.data();
+const completed=data.completedVideos||{};
+const key="video"+videoNumber;
+
+if(completed[key]===true){
+videoEnded=true;
+rewardBox.style.display="block";
+collectBtn.disabled=true;
+collectBtn.textContent="✓ ALREADY COLLECTED";
+rewardStatus.textContent="Reward already collected.";
+}
+}catch(error){
+rewardStatus.textContent=error.message;
+}
+});
+
+collectBtn.addEventListener("click",async()=>{
+if(!currentUser||!userRef||!videoEnded)return;
+
+collectBtn.disabled=true;
+rewardStatus.textContent="Processing...";
+
+try{
+const snapshot=await getDoc(userRef);
+if(!snapshot.exists())throw new Error("Account not found.");
+
+const data=snapshot.data();
+const completed=data.completedVideos||{};
+const key="video"+videoNumber;
+
+if(completed[key]===true){
+collectBtn.textContent="✓ ALREADY COLLECTED";
+rewardStatus.textContent="This reward has already been collected.";
+return;
+}
+
+await updateDoc(userRef,{
+walletBalance:increment(10),
+["completedVideos."+key]:true
+});
+
+collectBtn.textContent="✓ REWARD COLLECTED";
+rewardStatus.textContent="$10 added to your wallet!";
+
+}catch(error){
+rewardStatus.textContent="Could not collect: "+error.message;
+collectBtn.disabled=false;
+}
+});
 </script>
 
 </body>
