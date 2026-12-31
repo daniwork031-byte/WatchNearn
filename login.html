@@ -1,1 +1,107 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | WatchNearn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;background:#080f1c;color:white;
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px
+}
+.container{
+width:100%;max-width:420px;background:#101e31;
+border:1px solid #233c59;border-radius:15px;
+padding:32px 25px;box-shadow:0 15px 45px #0005
+}
+.logo{text-align:center;font-size:27px;font-weight:bold;margin-bottom:8px}
+.logo span{color:#269cff}
+.subtitle{text-align:center;color:#9aabc0;font-size:13px;margin-bottom:28px}
+label{display:block;font-size:13px;margin:15px 0 7px}
+input{
+width:100%;padding:13px;background:#081321;
+border:1px solid #29425e;border-radius:7px;
+color:white;outline:none
+}
+input:focus{border-color:#269cff}
+button{
+width:100%;padding:14px;margin-top:23px;
+background:#1688ee;color:white;border:0;
+border-radius:7px;font-size:15px;font-weight:bold
+}
+button:disabled{opacity:.6}
+.bottom{text-align:center;color:#9aabc0;font-size:13px;margin-top:22px}
+a{color:#269cff;text-decoration:none}
+.message{font-size:13px;margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Watch<span>Nearn</span></div>
+<p class="subtitle">Login to your personal account</p>
+
+<form id="loginForm">
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter your password" required>
+
+<button id="submitBtn" type="submit">Login</button>
+<div id="message" class="message"></div>
+</form>
+
+<div class="bottom">
+Don't have an account? <a href="signup.html">Sign Up</a>
+</div>
+<div class="bottom"><a href="index.html">← Back to Home</a></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+  authDomain: "watchnearn-6dfea.firebaseapp.com",
+  projectId: "watchnearn-6dfea",
+  storageBucket: "watchnearn-6dfea.firebasestorage.app",
+  messagingSenderId: "346155644974",
+  appId: "1:346155644974:web:614fae08e29e19692487bf",
+  measurementId: "G-5GT4ZQJ8P5"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const form = document.getElementById("loginForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  button.disabled = true;
+  button.textContent = "Logging in...";
+
+  try {
+    await signInWithEmailAndPassword(auth,email,password);
+    message.style.color = "#42d994";
+    message.textContent = "Login successful!";
+    window.location.href = "dashboard.html";
+  } catch(error) {
+    message.style.color = "#ff6868";
+    message.textContent = "Login failed: " + error.message;
+    button.disabled = false;
+    button.textContent = "Login";
+  }
+});
+</script>
+</body>
+</html>
