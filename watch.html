@@ -36,7 +36,6 @@ video{width:100%;display:block;max-height:75vh;background:#000}
 </div>
 
 <h2 id="videoTitle">Video 1</h2>
-
 <div class="player" id="videoPlayer"></div>
 
 <div class="info">
@@ -67,6 +66,7 @@ import {
 getFirestore,doc,getDoc,updateDoc,increment
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
+/* FIREBASE SETTINGS */
 const firebaseConfig = {
 apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
 authDomain: "watchnearn-6dfea.firebaseapp.com",
@@ -77,12 +77,42 @@ appId: "1:346155644974:web:614fae08e29e19692487bf",
 measurementId: "G-5GT4ZQJ8P5"
 };
 
+/* VIDEO MANAGEMENT
+   Add or change video filenames/URLs here.
+   Keep empty slots until videos are added.
+*/
+const videos = {
+1: {
+src: "VID-20261229-WA0019.mp4",
+info: "Product Promotional Video 1"
+},
+2: {src: "", info: "Product Promotional Video 2"},
+3: {src: "", info: "Product Promotional Video 3"},
+4: {src: "", info: "Product Promotional Video 4"},
+5: {src: "", info: "Product Promotional Video 5"},
+6: {src: "", info: "Product Promotional Video 6"},
+7: {src: "", info: "Product Promotional Video 7"},
+8: {src: "", info: "Product Promotional Video 8"},
+9: {src: "", info: "Product Promotional Video 9"},
+10: {src: "", info: "Product Promotional Video 10"},
+11: {src: "", info: "Product Promotional Video 11"},
+12: {src: "", info: "Product Promotional Video 12"},
+13: {src: "", info: "Product Promotional Video 13"},
+14: {src: "", info: "Product Promotional Video 14"},
+15: {src: "", info: "Product Promotional Video 15"},
+16: {src: "", info: "Product Promotional Video 16"},
+17: {src: "", info: "Product Promotional Video 17"},
+18: {src: "", info: "Product Promotional Video 18"},
+19: {src: "", info: "Product Promotional Video 19"},
+20: {src: "", info: "Product Promotional Video 20"}
+};
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
 
 const params=new URLSearchParams(location.search);
-const videoNumber=parseInt(params.get("video"))||1;
+const videoNumber=parseInt(params.get("video"),10);
 
 const title=document.getElementById("videoTitle");
 const player=document.getElementById("videoPlayer");
@@ -95,10 +125,13 @@ let currentUser=null;
 let videoEnded=false;
 let userRef=null;
 
-if(videoNumber>=1 && videoNumber<=20){
+const selectedVideo=videos[videoNumber];
+
+if(videoNumber>=1 && videoNumber<=20 && selectedVideo){
+
 title.textContent="Video "+videoNumber;
 
-if(videoNumber===1){
+if(selectedVideo.src){
 
 const video=document.createElement("video");
 video.controls=true;
@@ -106,34 +139,49 @@ video.playsInline=true;
 video.preload="metadata";
 
 const source=document.createElement("source");
-source.src="VID-20261229-WA0019.mp4";
+source.src=selectedVideo.src;
 source.type="video/mp4";
 
 video.appendChild(source);
 player.appendChild(video);
 
-info.textContent="Product Promotional Video 1";
+info.textContent=selectedVideo.info;
 
 video.addEventListener("ended",()=>{
 videoEnded=true;
 rewardBox.style.display="block";
-rewardBox.scrollIntoView({behavior:"smooth",block:"center"});
+rewardBox.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+});
+
+video.addEventListener("error",()=>{
+info.textContent="Video could not be loaded. Please try again later.";
 });
 
 }else{
+
 player.innerHTML=`
 <div class="placeholder">
 <div><p>Video Coming Soon</p></div>
 </div>`;
+
 info.textContent="Video "+videoNumber+" is coming soon.";
+
 }
+
 }else{
+
 title.textContent="Video Not Found";
 player.innerHTML='<div class="placeholder"><p>Invalid video number.</p></div>';
 info.textContent="Please return to dashboard.";
+
 }
 
+/* LOGIN AND REWARD CHECK */
 onAuthStateChanged(auth,async(user)=>{
+
 if(!user){
 location.replace("login.html");
 return;
@@ -143,6 +191,7 @@ currentUser=user;
 userRef=doc(db,"users",user.uid);
 
 try{
+
 const snapshot=await getDoc(userRef);
 if(!snapshot.exists())return;
 
@@ -151,35 +200,47 @@ const completed=data.completedVideos||{};
 const key="video"+videoNumber;
 
 if(completed[key]===true){
+
 videoEnded=true;
 rewardBox.style.display="block";
 collectBtn.disabled=true;
 collectBtn.textContent="✓ ALREADY COLLECTED";
 rewardStatus.textContent="Reward already collected.";
+
 }
+
 }catch(error){
 rewardStatus.textContent=error.message;
 }
+
 });
 
+/* COLLECT REWARD */
 collectBtn.addEventListener("click",async()=>{
+
 if(!currentUser||!userRef||!videoEnded)return;
 
 collectBtn.disabled=true;
 rewardStatus.textContent="Processing...";
 
 try{
+
 const snapshot=await getDoc(userRef);
-if(!snapshot.exists())throw new Error("Account not found.");
+
+if(!snapshot.exists()){
+throw new Error("Account not found.");
+}
 
 const data=snapshot.data();
 const completed=data.completedVideos||{};
 const key="video"+videoNumber;
 
 if(completed[key]===true){
+
 collectBtn.textContent="✓ ALREADY COLLECTED";
 rewardStatus.textContent="This reward has already been collected.";
 return;
+
 }
 
 await updateDoc(userRef,{
@@ -191,9 +252,12 @@ collectBtn.textContent="✓ REWARD COLLECTED";
 rewardStatus.textContent="$10 added to your wallet!";
 
 }catch(error){
+
 rewardStatus.textContent="Could not collect: "+error.message;
 collectBtn.disabled=false;
+
 }
+
 });
 </script>
 
