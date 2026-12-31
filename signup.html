@@ -1,137 +1,92 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sign Up | WatchNearn</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,sans-serif;
-background:#080808;
-color:#fff;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+font-family:Arial,sans-serif;background:#080808;color:white;
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;padding:20px;
 }
 .container{
-width:100%;
-max-width:420px;
-background:#111;
-border:1px solid #b89545;
-border-radius:16px;
-padding:30px 24px;
-box-shadow:0 0 25px #b8954520;
+width:100%;max-width:420px;background:#111;
+border:1px solid #b89545;border-radius:16px;
+padding:30px 24px;box-shadow:0 0 25px #b8954520;
 }
-.logo{
-text-align:center;
-font-size:30px;
-font-weight:bold;
-color:#d6b35c;
-margin-bottom:8px;
-}
-.subtitle{
-text-align:center;
-color:#aaa;
-font-size:13px;
-margin-bottom:28px;
-}
-h2{
-text-align:center;
-color:#d6b35c;
-margin-bottom:22px;
-font-size:22px;
-}
+.logo{text-align:center;font-size:30px;font-weight:bold;
+color:#d6b35c;margin-bottom:8px}
+.subtitle{text-align:center;color:#aaa;font-size:13px;margin-bottom:28px}
+h2{text-align:center;color:#d6b35c;margin-bottom:22px;font-size:22px}
 input{
-width:100%;
-padding:14px;
-margin-bottom:15px;
-border:1px solid #333;
-border-radius:8px;
-background:#080808;
-color:white;
-font-size:15px;
-outline:none;
+width:100%;padding:14px;margin-bottom:15px;
+border:1px solid #333;border-radius:8px;
+background:#080808;color:white;font-size:15px;outline:none;
 }
 input:focus{border-color:#d6b35c}
 button{
-width:100%;
-padding:14px;
-border:0;
-border-radius:8px;
+width:100%;padding:14px;border:0;border-radius:8px;
 background:linear-gradient(135deg,#e4c36c,#a77b25);
-color:#080808;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+color:#080808;font-size:16px;font-weight:bold;cursor:pointer;
 }
 button:disabled{opacity:.6}
-.message{
-text-align:center;
-font-size:13px;
-margin-top:15px;
-color:#d6b35c;
-}
-.login{
-text-align:center;
-margin-top:22px;
-font-size:14px;
-color:#aaa;
-}
+.message{text-align:center;font-size:13px;margin-top:15px;
+color:#d6b35c;line-height:1.5;overflow-wrap:anywhere}
+.login{text-align:center;margin-top:22px;font-size:14px;color:#aaa}
 a{color:#d6b35c;text-decoration:none}
 </style>
 </head>
-
 <body>
 
 <div class="container">
-  <div class="logo">WatchNearn</div>
-  <div class="subtitle">Your Account Starts Here</div>
+<div class="logo">WatchNearn</div>
+<div class="subtitle">Your Account Starts Here</div>
+<h2>Create Account</h2>
 
-  <h2>Create Account</h2>
+<form id="signupForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="password" id="password" placeholder="Password" required minlength="6">
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+<button type="submit" id="signupBtn">CREATE ACCOUNT</button>
+<div class="message" id="message"></div>
+</form>
 
-  <form id="signupForm">
-    <input type="text" id="name" placeholder="Full Name" required>
-    <input type="email" id="email" placeholder="Email Address" required>
-    <input type="password" id="password" placeholder="Password" required minlength="6">
-    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
-
-    <button type="submit" id="signupBtn">CREATE ACCOUNT</button>
-    <div class="message" id="message"></div>
-  </form>
-
-  <div class="login">
-    Already have an account? <a href="login.html">Login</a>
-  </div>
+<div class="login">
+Already have an account? <a href="login.html">Login</a>
+</div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth,
-  createUserWithEmailAndPassword,
-  updateProfile
+getAuth,
+createUserWithEmailAndPassword,
+updateProfile,
+setPersistence,
+browserLocalPersistence,
+deleteUser
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  setDoc,
-  serverTimestamp
+getFirestore,
+doc,
+setDoc,
+serverTimestamp
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
-  authDomain: "watchnearn-6dfea.firebaseapp.com",
-  projectId: "watchnearn-6dfea",
-  storageBucket: "watchnearn-6dfea.firebasestorage.app",
-  messagingSenderId: "346155644974",
-  appId: "1:346155644974:web:614fae08e29e19692487bf",
-  measurementId: "G-5GT4ZQJ8P5"
+apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+authDomain: "watchnearn-6dfea.firebaseapp.com",
+projectId: "watchnearn-6dfea",
+storageBucket: "watchnearn-6dfea.firebasestorage.app",
+messagingSenderId: "346155644974",
+appId: "1:346155644974:web:614fae08e29e19692487bf",
+measurementId: "G-5GT4ZQJ8P5"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -140,56 +95,72 @@ const db = getFirestore(app);
 
 const form = document.getElementById("signupForm");
 const message = document.getElementById("message");
-const signupBtn = document.getElementById("signupBtn");
+const button = document.getElementById("signupBtn");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+form.addEventListener("submit",async(e)=>{
+e.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+const name = document.getElementById("name").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const confirmPassword = document.getElementById("confirmPassword").value;
 
-  if(password !== confirmPassword){
-    message.textContent = "Passwords do not match.";
-    return;
-  }
+if(password !== confirmPassword){
+message.textContent = "Passwords do not match.";
+return;
+}
 
-  signupBtn.disabled = true;
-  message.textContent = "Creating your account...";
+button.disabled = true;
+button.textContent = "CREATING ACCOUNT...";
+message.textContent = "Please wait...";
 
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+let newUser = null;
 
-    const user = result.user;
+try{
+await setPersistence(auth,browserLocalPersistence);
 
-    await updateProfile(user, {
-      displayName: name
-    });
+const result = await createUserWithEmailAndPassword(auth,email,password);
+newUser = result.user;
 
-    await setDoc(doc(db, "users", user.uid), {
-      uid: user.uid,
-      name: name,
-      email: email,
-      welcomeBonus: 50,
-      walletBalance: 0,
-      createdAt: serverTimestamp()
-    });
+await updateProfile(newUser,{displayName:name});
 
-    message.textContent = "Account created successfully!";
+await setDoc(doc(db,"users",newUser.uid),{
+uid:newUser.uid,
+name:name,
+email:email,
+welcomeBonus:50,
+bonusClaimed:false,
+welcomeWalletBalance:0,
+walletBalance:0,
+createdAt:serverTimestamp()
+});
 
-    window.location.href = "dashboard.html";
+message.style.color = "#42d994";
+message.textContent = "Account created! Opening dashboard...";
 
-  } catch(error) {
-    message.textContent = error.message;
-    signupBtn.disabled = false;
-  }
+window.location.replace("dashboard.html");
+
+}catch(error){
+
+console.error("Signup error:",error);
+
+if(newUser){
+try{
+await deleteUser(newUser);
+}catch(deleteError){
+console.error("Account cleanup error:",deleteError);
+}
+}
+
+message.style.color = "#ff6868";
+message.textContent = error.code
+? error.code + " — " + error.message
+: error.message;
+
+button.disabled = false;
+button.textContent = "CREATE ACCOUNT";
+}
 });
 </script>
-
 </body>
 </html>
