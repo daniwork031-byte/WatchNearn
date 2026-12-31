@@ -1,261 +1,214 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dashboard | WatchNearn</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{
-font-family:Arial,sans-serif;
-background:#080808;color:white;
-padding:18px;
-}
-.header{
-display:flex;justify-content:space-between;
-align-items:center;gap:10px;margin-bottom:22px;
-}
+body{font-family:Arial,sans-serif;background:#080808;color:white;padding:18px}
+.header{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:22px}
 .logo{font-size:23px;font-weight:bold;color:#d6b35c}
-.logout{
-background:#222;color:#d6b35c;
-border:1px solid #8d6b2c;padding:9px 14px;
-border-radius:7px;
-}
+.logout{background:#222;color:#d6b35c;border:1px solid #8d6b2c;padding:9px 14px;border-radius:7px}
 .welcome{color:#aaa;font-size:14px;margin-bottom:18px}
-.wallet{
-background:linear-gradient(135deg,#201a0d,#111);
-border:1px solid #b89545;border-radius:14px;
-padding:22px;margin-bottom:25px;
-}
+.wallet{background:linear-gradient(135deg,#201a0d,#111);border:1px solid #b89545;border-radius:14px;padding:22px;margin-bottom:25px}
 .wallet small{color:#c5aa69}
 .balance{font-size:34px;color:#e5c46d;font-weight:bold;margin:10px 0}
 .wallet p{font-size:12px;color:#aaa}
 h2{font-size:20px;color:#d6b35c;margin:22px 0 15px}
-.videos{
-display:grid;grid-template-columns:repeat(2,1fr);
-gap:12px;
-}
-.video{
-background:#141414;border:1px solid #333;
-border-radius:10px;padding:17px 10px;text-align:center;
-}
+.videos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.video{background:#141414;border:1px solid #333;border-radius:10px;padding:17px 10px;text-align:center}
 .video .number{font-size:22px;color:#d6b35c;margin-bottom:10px}
 .video h3{font-size:14px;margin-bottom:8px}
 .video p{font-size:12px;color:#999;margin-bottom:12px}
-.video button{
-background:#292929;color:#aaa;
-border:1px solid #444;padding:9px 12px;
-border-radius:6px;width:100%;
-}
-.notice{
-background:#15120b;border:1px solid #55431f;
-color:#c5aa69;border-radius:9px;
-padding:13px;font-size:12px;line-height:1.6;
-margin-top:20px;
-}
-.modal{
-position:fixed;inset:0;background:#000e;
-display:none;align-items:center;justify-content:center;
-padding:20px;z-index:5;
-}
-.modal-box{
-width:100%;max-width:350px;
-background:#15120b;border:1px solid #d6b35c;
-border-radius:16px;padding:28px 22px;text-align:center;
-}
+.video button{background:#292929;color:#aaa;border:1px solid #444;padding:9px 12px;border-radius:6px;width:100%}
+.modal{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-box{width:100%;max-width:350px;background:#15120b;border:1px solid #d6b35c;border-radius:16px;padding:28px 22px;text-align:center}
 .modal-box h2{font-size:24px;margin:12px 0;color:#e5c46d}
 .bonus-amount{font-size:42px;font-weight:bold;color:#e5c46d;margin:15px}
 .modal-box p{font-size:12px;color:#aaa;line-height:1.6}
-.modal-box button{
-width:100%;padding:14px;margin-top:20px;
-background:linear-gradient(135deg,#e4c36c,#a77b25);
-color:#080808;border:0;border-radius:8px;
-font-weight:bold;font-size:15px;
-}
+.modal-box button{width:100%;padding:14px;margin-top:20px;background:linear-gradient(135deg,#e4c36c,#a77b25);color:#080808;border:0;border-radius:8px;font-weight:bold;font-size:15px}
 .modal-box button:disabled{opacity:.6}
 .status{color:#d6b35c;font-size:13px;margin-top:12px}
 @media(max-width:350px){.videos{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
 
 <div class="header">
-  <div class="logo">WatchNearn</div>
-  <button class="logout" id="logoutBtn">Logout</button>
+<div class="logo">WatchNearn</div>
+<button class="logout" id="logoutBtn">Logout</button>
 </div>
 
 <div class="welcome" id="userEmail">Loading account...</div>
 
 <div class="wallet">
-  <small>YOUR VIP WALLET</small>
-  <div class="balance" id="balance">$0</div>
-  <p>Your current account credit</p>
+<small>YOUR VIP WALLET</small>
+<div class="balance" id="balance">$0.00</div>
+<p>Current account credit</p>
 </div>
 
 <h2>Available Videos</h2>
-
 <div class="videos" id="videos"></div>
 
-<div class="notice">
-  Your $50 welcome credit is promotional account credit, not real money and cannot be withdrawn. Video rewards will only be credited after genuine advertiser activity is verified.
-</div>
-
 <div class="modal" id="bonusModal">
-  <div class="modal-box">
-    <div style="font-size:35px">👑</div>
-    <h2>Welcome to WatchNearn</h2>
-    <div class="bonus-amount">$50</div>
-    <p>ONE-TIME WELCOME CREDIT</p>
-    <p style="margin-top:12px">
-      This is promotional account credit, not real money and cannot be withdrawn.
-    </p>
-    <button id="collectBtn">COLLECT YOUR BONUS</button>
-    <div class="status" id="bonusStatus"></div>
-  </div>
+<div class="modal-box">
+<div style="font-size:35px">👑</div>
+<h2>Welcome to WatchNearn</h2>
+<div class="bonus-amount">$50</div>
+<p>ONE-TIME WELCOME BONUS</p>
+<p style="margin-top:12px">Promotional account credit. Not withdrawable.</p>
+<button id="collectBtn">COLLECT YOUR BONUS</button>
+<div class="status" id="bonusStatus"></div>
+</div>
 </div>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 
 import {
-  getAuth,
-  onAuthStateChanged,
-  signOut
+getAuth,onAuthStateChanged,signOut,
+setPersistence,browserLocalPersistence
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
-  getFirestore,
-  doc,
-  getDoc,
-  updateDoc
+getFirestore,doc,getDoc,updateDoc
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
-  authDomain: "watchnearn-6dfea.firebaseapp.com",
-  projectId: "watchnearn-6dfea",
-  storageBucket: "watchnearn-6dfea.firebasestorage.app",
-  messagingSenderId: "346155644974",
-  appId: "1:346155644974:web:614fae08e29e19692487bf",
-  measurementId: "G-5GT4ZQJ8P5"
+apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+authDomain: "watchnearn-6dfea.firebaseapp.com",
+projectId: "watchnearn-6dfea",
+storageBucket: "watchnearn-6dfea.firebasestorage.app",
+messagingSenderId: "346155644974",
+appId: "1:346155644974:web:614fae08e29e19692487bf",
+measurementId: "G-5GT4ZQJ8P5"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let currentUser = null;
-let userRef = null;
+let currentUser=null;
+let userRef=null;
 
-const balanceElement = document.getElementById("balance");
-const modal = document.getElementById("bonusModal");
-const collectBtn = document.getElementById("collectBtn");
-const bonusStatus = document.getElementById("bonusStatus");
+const balanceElement=document.getElementById("balance");
+const modal=document.getElementById("bonusModal");
+const collectBtn=document.getElementById("collectBtn");
+const bonusStatus=document.getElementById("bonusStatus");
 
 function showVideos(){
-  const container = document.getElementById("videos");
-  container.innerHTML = "";
-
-  for(let i=1;i<=20;i++){
-    const card = document.createElement("div");
-    card.className = "video";
-    card.innerHTML = `
-      <div class="number">▶</div>
-      <h3>Video ${i}</h3>
-      <p>Coming Soon</p>
-      <button disabled>LOCKED</button>
-    `;
-    container.appendChild(card);
-  }
+const container=document.getElementById("videos");
+container.innerHTML="";
+for(let i=1;i<=20;i++){
+const card=document.createElement("div");
+card.className="video";
+card.innerHTML=`
+<div class="number">▶</div>
+<h3>Video ${i}</h3>
+<p>Coming Soon</p>
+<button disabled>LOCKED</button>`;
+container.appendChild(card);
+}
 }
 
 async function loadAccount(user){
-  currentUser = user;
-  userRef = doc(db,"users",user.uid);
+currentUser=user;
+userRef=doc(db,"users",user.uid);
 
-  document.getElementById("userEmail").textContent =
-    "Logged in: " + user.email;
+document.getElementById("userEmail").textContent=
+"Logged in: "+(user.email||"Member");
 
-  const snapshot = await getDoc(userRef);
+const snapshot=await getDoc(userRef);
 
-  if(!snapshot.exists()){
-    document.getElementById("userEmail").textContent =
-      "Account information not found.";
-    return;
-  }
+if(!snapshot.exists()){
+document.getElementById("userEmail").textContent=
+"Account information not found. Contact support.";
+return;
+}
 
-  const data = snapshot.data();
+const data=snapshot.data();
+const wallet=Number(data.walletBalance||0);
+const welcomeWallet=Number(data.welcomeWalletBalance||0);
 
-  const wallet = Number(data.walletBalance || 0);
-  const welcomeWallet = Number(data.welcomeWalletBalance || 0);
+balanceElement.textContent=
+"$"+(wallet+welcomeWallet).toFixed(2);
 
-  balanceElement.textContent =
-    "$" + (wallet + welcomeWallet).toFixed(2);
-
-  if(data.welcomeBonus === 50 && data.bonusClaimed !== true){
-    modal.style.display = "flex";
-  }
+if(Number(data.welcomeBonus)===50 && data.bonusClaimed!==true){
+modal.style.display="flex";
+}
 }
 
 collectBtn.addEventListener("click",async()=>{
-  if(!currentUser || !userRef) return;
+if(!currentUser||!userRef)return;
 
-  collectBtn.disabled = true;
-  bonusStatus.textContent = "Processing...";
+collectBtn.disabled=true;
+bonusStatus.textContent="Processing...";
 
-  try{
-    const snapshot = await getDoc(userRef);
+try{
+const snapshot=await getDoc(userRef);
+if(!snapshot.exists())throw new Error("Account not found.");
 
-    if(!snapshot.exists()) throw new Error("Account not found.");
+const data=snapshot.data();
 
-    const data = snapshot.data();
+if(Number(data.welcomeBonus)!==50||data.bonusClaimed===true){
+throw new Error("Bonus already claimed or unavailable.");
+}
 
-    if(data.welcomeBonus !== 50 || data.bonusClaimed === true){
-      throw new Error("Welcome bonus has already been claimed.");
-    }
+await updateDoc(userRef,{
+bonusClaimed:true,
+welcomeWalletBalance:50
+});
 
-    await updateDoc(userRef,{
-      bonusClaimed:true,
-      welcomeWalletBalance:50
-    });
+balanceElement.textContent=
+"$"+(Number(data.walletBalance||0)+50).toFixed(2);
 
-    balanceElement.textContent =
-      "$" + (Number(data.walletBalance || 0) + 50).toFixed(2);
+bonusStatus.textContent="Bonus collected successfully!";
 
-    bonusStatus.textContent = "Welcome credit added successfully!";
-    setTimeout(()=>{
-      modal.style.display = "none";
-    },1200);
+setTimeout(()=>{
+modal.style.display="none";
+},1200);
 
-  }catch(error){
-    bonusStatus.textContent = error.message;
-    collectBtn.disabled = false;
-  }
+}catch(error){
+bonusStatus.textContent=error.message;
+collectBtn.disabled=false;
+}
 });
 
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
-  await signOut(auth);
-  window.location.href = "login.html";
+try{
+await signOut(auth);
+window.location.replace("login.html");
+}catch(error){
+alert(error.message);
+}
 });
 
 showVideos();
 
-onAuthStateChanged(auth,async(user)=>{
-  if(!user){
-    window.location.href = "login.html";
-    return;
-  }
+async function startDashboard(){
+await setPersistence(auth,browserLocalPersistence);
 
-  try{
-    await loadAccount(user);
-  }catch(error){
-    document.getElementById("userEmail").textContent =
-      "Error loading account: " + error.message;
-  }
+onAuthStateChanged(auth,async(user)=>{
+if(!user){
+window.location.replace("login.html");
+return;
+}
+
+try{
+await loadAccount(user);
+}catch(error){
+document.getElementById("userEmail").textContent=
+"Error loading account: "+error.message;
+}
+});
+}
+
+startDashboard().catch(error=>{
+document.getElementById("userEmail").textContent=
+"Dashboard error: "+error.message;
 });
 </script>
-
 </body>
 </html>
