@@ -7,188 +7,91 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
 font-family:Arial,sans-serif;
-background:#08090d;
-color:white;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-padding:20px;
+background:#08090d;color:white;
+min-height:100vh;display:flex;
+align-items:center;justify-content:center;padding:20px;
 }
-
 .container{
-width:100%;
-max-width:420px;
+width:100%;max-width:420px;
 background:linear-gradient(145deg,#191919,#0b0b0b 65%,#211a0d);
-border:1px solid #80632c;
-border-radius:18px;
+border:1px solid #80632c;border-radius:18px;
 padding:35px 26px;
-box-shadow:0 15px 50px rgba(0,0,0,.6),0 0 30px rgba(205,162,75,.08);
+box-shadow:0 15px 50px rgba(0,0,0,.6);
 }
-
-.logo{
-text-align:center;
-font-size:31px;
-font-weight:900;
-margin-bottom:10px;
-letter-spacing:.5px;
-}
-
+.logo{text-align:center;font-size:31px;font-weight:900;margin-bottom:10px}
 .logo span{color:#e8c16b}
-
-.vip{
-text-align:center;
-color:#d7b66c;
-font-size:10px;
-letter-spacing:3px;
-margin-bottom:20px;
-}
-
-.subtitle{
-text-align:center;
-color:#aaa18e;
-font-size:13px;
-margin-bottom:30px;
-}
-
-label{
-display:block;
-font-size:13px;
-color:#e8d7b0;
-margin:17px 0 8px;
-}
-
+.vip{text-align:center;color:#d7b66c;font-size:10px;letter-spacing:3px;margin-bottom:20px}
+.subtitle{text-align:center;color:#aaa18e;font-size:13px;margin-bottom:30px}
+label{display:block;font-size:13px;color:#e8d7b0;margin:17px 0 8px}
 input{
-width:100%;
-padding:15px;
-background:#101010;
-border:1px solid #514124;
-border-radius:8px;
-color:white;
-outline:none;
-font-size:14px;
-transition:.2s;
+width:100%;padding:15px;background:#101010;
+border:1px solid #514124;border-radius:8px;
+color:white;outline:none;font-size:14px;
 }
-
-input:focus{
-border-color:#e3bc66;
-box-shadow:0 0 12px rgba(227,188,102,.12);
-}
-
-input::placeholder{color:#777}
-
+input:focus{border-color:#e3bc66}
 button{
-width:100%;
-padding:16px;
-margin-top:25px;
+width:100%;padding:16px;margin-top:25px;
 background:linear-gradient(100deg,#a97824,#f4d17c,#b48632);
-color:#170f03;
-border:0;
-border-radius:8px;
-font-size:15px;
-font-weight:900;
-letter-spacing:1px;
-cursor:pointer;
-box-shadow:0 5px 20px rgba(215,164,60,.15);
+color:#170f03;border:0;border-radius:8px;
+font-size:15px;font-weight:900;cursor:pointer;
 }
-
-button:disabled{opacity:.6;cursor:wait}
-
-.bottom{
-text-align:center;
-color:#999;
-font-size:13px;
-margin-top:24px;
-}
-
-a{
-color:#e5bf6d;
-text-decoration:none;
-font-weight:bold;
-}
-
-a:hover{color:#fff0c5}
-
-.message{
-font-size:13px;
-margin-top:15px;
-text-align:center;
-line-height:1.5;
-}
-
-.footer{
-text-align:center;
-font-size:10px;
-color:#655a45;
-letter-spacing:1px;
-margin-top:30px;
-}
-
-@media(max-width:400px){
-.container{padding:30px 20px}
-.logo{font-size:28px}
-}
+button:disabled{opacity:.6}
+.bottom{text-align:center;color:#999;font-size:13px;margin-top:24px}
+a{color:#e5bf6d;text-decoration:none;font-weight:bold}
+.message{font-size:13px;margin-top:15px;text-align:center;line-height:1.5;overflow-wrap:anywhere}
+.footer{text-align:center;font-size:10px;color:#655a45;letter-spacing:1px;margin-top:30px}
 </style>
 </head>
 
 <body>
-
 <div class="container">
 
 <div class="logo">Watch<span>Nearn</span></div>
-
 <div class="vip">★ PREMIUM MEMBER ACCESS ★</div>
-
 <p class="subtitle">Welcome back! Login to your account.</p>
 
 <form id="loginForm">
-
 <label>Email Address</label>
-<input id="email" type="email"
-placeholder="Enter your email address" required>
+<input id="email" type="email" placeholder="Enter your email address" required>
 
 <label>Password</label>
-<input id="password" type="password"
-placeholder="Enter your password" required>
+<input id="password" type="password" placeholder="Enter your password" required>
 
-<button id="submitBtn" type="submit">
-LOGIN TO ACCOUNT
-</button>
-
+<button id="submitBtn" type="submit">LOGIN TO ACCOUNT</button>
 <div id="message" class="message"></div>
-
 </form>
 
 <div class="bottom">
-Don't have an account?
-<a href="signup.html">Create Account</a>
+Don't have an account? <a href="signup.html">Create Account</a>
 </div>
 
 <div class="bottom">
 <a href="index.html">← Back to Home</a>
 </div>
 
-<div class="footer">
-WATCHNEARN • MEMBER LOGIN
-</div>
-
+<div class="footer">WATCHNEARN • MEMBER LOGIN</div>
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+setPersistence,
+browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
-  authDomain: "watchnearn-6dfea.firebaseapp.com",
-  projectId: "watchnearn-6dfea",
-  storageBucket: "watchnearn-6dfea.firebasestorage.app",
-  messagingSenderId: "346155644974",
-  appId: "1:346155644974:web:614fae08e29e19692487bf",
-  measurementId: "G-5GT4ZQJ8P5"
+apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+authDomain: "watchnearn-6dfea.firebaseapp.com",
+projectId: "watchnearn-6dfea",
+storageBucket: "watchnearn-6dfea.firebasestorage.app",
+messagingSenderId: "346155644974",
+appId: "1:346155644974:web:614fae08e29e19692487bf",
+measurementId: "G-5GT4ZQJ8P5"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -199,33 +102,36 @@ const message = document.getElementById("message");
 const button = document.getElementById("submitBtn");
 
 form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+e.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
 
-  button.disabled = true;
-  button.textContent = "LOGGING IN...";
-  message.textContent = "";
+button.disabled = true;
+button.textContent = "LOGGING IN...";
+message.style.color = "#e8c16b";
+message.textContent = "Please wait...";
 
-  try {
-    await signInWithEmailAndPassword(auth,email,password);
+try {
+await setPersistence(auth, browserLocalPersistence);
 
-    message.style.color = "#42d994";
-    message.textContent = "Login successful!";
+await signInWithEmailAndPassword(auth, email, password);
 
-    window.location.href = "dashboard.html";
+message.style.color = "#42d994";
+message.textContent = "Login successful! Opening dashboard...";
 
-  } catch(error) {
+window.location.replace("dashboard.html");
 
-    message.style.color = "#ff6868";
-    message.textContent = "Login failed: " + error.message;
+} catch(error) {
+console.error("Login error:", error.code, error.message);
 
-    button.disabled = false;
-    button.textContent = "LOGIN TO ACCOUNT";
-  }
+message.style.color = "#ff6868";
+message.textContent = error.code + " — " + error.message;
+
+button.disabled = false;
+button.textContent = "LOGIN TO ACCOUNT";
+}
 });
 </script>
-
 </body>
 </html>
