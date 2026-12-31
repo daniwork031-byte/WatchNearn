@@ -7,381 +7,133 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
 body{
 font-family:Arial,sans-serif;
-background:#08090d;
-color:white;
-padding:20px;
-}
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:12px;
-margin-bottom:30px;
-}
-
-.logo{font-size:26px;font-weight:bold}
-.logo span{color:#e6bb60}
-
-button{
-cursor:pointer;
-border:0;
-border-radius:8px;
-padding:12px 18px;
-font-weight:bold;
-}
-
-.logout{
-background:#252525;
-color:#e8c778;
-border:1px solid #735925;
-}
-
-#greeting{font-size:23px;margin-bottom:8px}
-.welcome{color:#aaa;margin-bottom:25px;font-size:14px}
-
-.wallet{
-position:relative;
-overflow:hidden;
-background:linear-gradient(135deg,#211a0d,#111111 55%,#30220b);
-border:1px solid #98722d;
-padding:27px 23px;
-border-radius:17px;
-margin-bottom:35px;
-box-shadow:0 8px 30px rgba(199,155,65,.10);
-}
-
-.wallet:after{
-content:"";
-position:absolute;
-width:150px;
-height:150px;
-border-radius:50%;
-background:rgba(218,174,83,.07);
-right:-45px;
-top:-50px;
-}
-
-.wallet small{
-color:#d7bd83;
-letter-spacing:2px;
-font-size:11px;
-font-weight:bold;
-}
-
-.balance{
-font-size:39px;
-font-weight:900;
-margin-top:13px;
-color:#f4d58b;
-}
-
-.wallet-footer{
-color:#999;
-font-size:12px;
-margin-top:12px;
-}
-
-.section-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:17px;
-gap:10px;
-}
-
-.section-heading h3{
-font-size:21px;
-color:#f2d18b;
-}
-
-.video-count{
-font-size:11px;
-color:#d7bd83;
-border:1px solid #735925;
-padding:7px 11px;
-border-radius:20px;
-}
-
-.videos{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:13px;
-}
-
-.video{
-background:linear-gradient(145deg,#171717,#0d0d0d);
-border:1px solid #383027;
-padding:17px 13px;
-border-radius:13px;
-min-width:0;
-transition:.2s;
-}
-
-.video:hover{
-border-color:#b18a42;
-transform:translateY(-2px);
-}
-
-.video-top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-margin-bottom:16px;
-}
-
-.video-icon{
-width:38px;
-height:38px;
-border-radius:10px;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#2b210f;
-border:1px solid #80632c;
-font-size:19px;
-}
-
-.lock{
-font-size:15px;
-color:#d7b76e;
-}
-
-.video strong{
-font-size:15px;
-color:#f1e3c1;
-}
-
-.video span{
-display:block;
-color:#9b927f;
-font-size:12px;
-margin-top:8px;
-}
-
-.video button{
-width:100%;
-margin-top:15px;
-background:#29251d;
-color:#c9a85e;
-border:1px solid #65502a;
-font-size:11px;
-padding:11px 5px;
-cursor:not-allowed;
-}
-
-.note{
-color:#888;
-font-size:12px;
-margin-top:25px;
-line-height:1.7;
-padding:14px;
-background:#111;
-border:1px solid #252525;
-border-radius:10px;
-}
-
-.modal{
-position:fixed;
-inset:0;
-background:rgba(0,0,0,.88);
-backdrop-filter:blur(9px);
-display:none;
-align-items:center;
-justify-content:center;
+background:#080808;color:white;
 padding:18px;
-z-index:10;
 }
-
+.header{
+display:flex;justify-content:space-between;
+align-items:center;gap:10px;margin-bottom:22px;
+}
+.logo{font-size:23px;font-weight:bold;color:#d6b35c}
+.logout{
+background:#222;color:#d6b35c;
+border:1px solid #8d6b2c;padding:9px 14px;
+border-radius:7px;
+}
+.welcome{color:#aaa;font-size:14px;margin-bottom:18px}
+.wallet{
+background:linear-gradient(135deg,#201a0d,#111);
+border:1px solid #b89545;border-radius:14px;
+padding:22px;margin-bottom:25px;
+}
+.wallet small{color:#c5aa69}
+.balance{font-size:34px;color:#e5c46d;font-weight:bold;margin:10px 0}
+.wallet p{font-size:12px;color:#aaa}
+h2{font-size:20px;color:#d6b35c;margin:22px 0 15px}
+.videos{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+.video{
+background:#141414;border:1px solid #333;
+border-radius:10px;padding:17px 10px;text-align:center;
+}
+.video .number{font-size:22px;color:#d6b35c;margin-bottom:10px}
+.video h3{font-size:14px;margin-bottom:8px}
+.video p{font-size:12px;color:#999;margin-bottom:12px}
+.video button{
+background:#292929;color:#aaa;
+border:1px solid #444;padding:9px 12px;
+border-radius:6px;width:100%;
+}
+.notice{
+background:#15120b;border:1px solid #55431f;
+color:#c5aa69;border-radius:9px;
+padding:13px;font-size:12px;line-height:1.6;
+margin-top:20px;
+}
+.modal{
+position:fixed;inset:0;background:#000e;
+display:none;align-items:center;justify-content:center;
+padding:20px;z-index:5;
+}
 .modal-box{
-width:100%;
-max-width:390px;
-position:relative;
-overflow:hidden;
-background:linear-gradient(145deg,#171717,#090909 65%,#201907);
-border:1px solid #b58b36;
-border-radius:20px;
-padding:32px 23px;
-text-align:center;
-box-shadow:0 0 35px rgba(218,169,65,.18),inset 0 0 25px rgba(218,169,65,.06);
-animation:popup .65s ease;
+width:100%;max-width:350px;
+background:#15120b;border:1px solid #d6b35c;
+border-radius:16px;padding:28px 22px;text-align:center;
 }
-
-.modal-box:before{
-content:"";
-position:absolute;
-top:0;
-left:10%;
-width:80%;
-height:1px;
-background:linear-gradient(90deg,transparent,#ffe6a0,transparent);
+.modal-box h2{font-size:24px;margin:12px 0;color:#e5c46d}
+.bonus-amount{font-size:42px;font-weight:bold;color:#e5c46d;margin:15px}
+.modal-box p{font-size:12px;color:#aaa;line-height:1.6}
+.modal-box button{
+width:100%;padding:14px;margin-top:20px;
+background:linear-gradient(135deg,#e4c36c,#a77b25);
+color:#080808;border:0;border-radius:8px;
+font-weight:bold;font-size:15px;
 }
-
-@keyframes popup{
-from{opacity:0;transform:translateY(35px) scale(.92)}
-to{opacity:1;transform:translateY(0) scale(1)}
-}
-
-.vip-label{
-display:inline-block;
-color:#f7d98d;
-border:1px solid #98702b;
-border-radius:30px;
-padding:7px 17px;
-font-size:11px;
-letter-spacing:3px;
-font-weight:bold;
-margin-bottom:23px;
-}
-
-.gift{
-font-size:54px;
-margin-bottom:15px;
-filter:drop-shadow(0 0 12px rgba(255,196,70,.5));
-animation:giftGlow 2s infinite alternate;
-}
-
-@keyframes giftGlow{
-from{transform:scale(1)}
-to{transform:scale(1.08)}
-}
-
-.modal-box h2{
-color:#fff1ce;
-font-size:25px;
-letter-spacing:1px;
-margin-bottom:12px;
-}
-
-.modal-box p{
-color:#bcb4a2;
-line-height:1.7;
-font-size:14px;
-}
-
-.bonus{
-font-size:62px;
-font-weight:900;
-margin:23px 0;
-background:linear-gradient(180deg,#fff1b5,#e9b84f,#a97722);
--webkit-background-clip:text;
-background-clip:text;
-color:transparent;
-}
-
-.bonus-caption{
-color:#e4c77f!important;
-font-size:12px!important;
-letter-spacing:2px;
-}
-
-.collect{
-position:relative;
-overflow:hidden;
-background:linear-gradient(100deg,#a97824,#f4d17c,#b48632);
-color:#160f03;
-width:100%;
-margin-top:25px;
-font-size:16px;
-padding:16px;
-border-radius:9px;
-letter-spacing:1px;
-box-shadow:0 5px 22px rgba(215,164,60,.22);
-}
-
-.collect:after{
-content:"";
-position:absolute;
-top:0;
-left:-100%;
-width:50%;
-height:100%;
-background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
-transform:skewX(-25deg);
-animation:shine 3s infinite;
-}
-
-@keyframes shine{
-0%{left:-100%}
-55%,100%{left:150%}
-}
-
-.collect:disabled{opacity:.65;cursor:wait}
-#status{margin-top:14px;font-size:13px;color:#ff8585}
-
-@media(max-width:400px){
-body{padding:15px}
-.videos{gap:10px}
-.video{padding:14px 10px}
-.video strong{font-size:13px}
-.balance{font-size:35px}
-.modal-box{padding:27px 18px}
-.modal-box h2{font-size:22px}
-.bonus{font-size:55px}
-}
+.modal-box button:disabled{opacity:.6}
+.status{color:#d6b35c;font-size:13px;margin-top:12px}
+@media(max-width:350px){.videos{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="logo">Watch<span>Nearn</span></div>
-<button class="logout" id="logout">Logout</button>
-</header>
+<div class="header">
+  <div class="logo">WatchNearn</div>
+  <button class="logout" id="logoutBtn">Logout</button>
+</div>
 
-<h2 id="greeting">Welcome!</h2>
-<p class="welcome" id="email">Loading account...</p>
+<div class="welcome" id="userEmail">Loading account...</div>
 
 <div class="wallet">
-<small>★ YOUR VIP WALLET</small>
-<div class="balance" id="balance">$0.00</div>
-<div class="wallet-footer">Your current account credit</div>
+  <small>YOUR VIP WALLET</small>
+  <div class="balance" id="balance">$0</div>
+  <p>Your current account credit</p>
 </div>
 
-<div class="section-heading">
-<h3>Available Videos</h3>
-<div class="video-count">20 VIDEOS</div>
-</div>
+<h2>Available Videos</h2>
 
 <div class="videos" id="videos"></div>
 
-<p class="note">
-The $50 welcome credit is promotional account credit, not real money and cannot be withdrawn. Video rewards will only be credited after genuine advertiser activity is verified.
-</p>
+<div class="notice">
+  Your $50 welcome credit is promotional account credit, not real money and cannot be withdrawn. Video rewards will only be credited after genuine advertiser activity is verified.
+</div>
 
 <div class="modal" id="bonusModal">
-<div class="modal-box">
-
-<div class="vip-label">★ EXCLUSIVE WELCOME GIFT ★</div>
-<div class="gift">🎁</div>
-<h2>CONGRATULATIONS!</h2>
-
-<p>Welcome to WatchNearn.<br>
-Your exclusive welcome reward is ready.</p>
-
-<div class="bonus">$50</div>
-
-<p class="bonus-caption">ONE-TIME WELCOME CREDIT</p>
-
-<button class="collect" id="collect">
-COLLECT YOUR BONUS
-</button>
-
-<div id="status"></div>
-</div>
+  <div class="modal-box">
+    <div style="font-size:35px">👑</div>
+    <h2>Welcome to WatchNearn</h2>
+    <div class="bonus-amount">$50</div>
+    <p>ONE-TIME WELCOME CREDIT</p>
+    <p style="margin-top:12px">
+      This is promotional account credit, not real money and cannot be withdrawn.
+    </p>
+    <button id="collectBtn">COLLECT YOUR BONUS</button>
+    <div class="status" id="bonusStatus"></div>
+  </div>
 </div>
 
 <script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,updateDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  updateDoc
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+  apiKey: "AIzaSyDYUecDFLunyoJ1hQDt-bBQuGR30dEq7Us",
   authDomain: "watchnearn-6dfea.firebaseapp.com",
   projectId: "watchnearn-6dfea",
   storageBucket: "watchnearn-6dfea.firebasestorage.app",
@@ -390,105 +142,117 @@ const firebaseConfig = {
   measurementId: "G-5GT4ZQJ8P5"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-let currentUser=null;
-let userRef=null;
+let currentUser = null;
+let userRef = null;
 
-const modal=document.getElementById("bonusModal");
-const balance=document.getElementById("balance");
-const status=document.getElementById("status");
-const collect=document.getElementById("collect");
+const balanceElement = document.getElementById("balance");
+const modal = document.getElementById("bonusModal");
+const collectBtn = document.getElementById("collectBtn");
+const bonusStatus = document.getElementById("bonusStatus");
 
 function showVideos(){
-  const list=document.getElementById("videos");
+  const container = document.getElementById("videos");
+  container.innerHTML = "";
 
   for(let i=1;i<=20;i++){
-    const item=document.createElement("div");
-    item.className="video";
-
-    item.innerHTML=`
-      <div class="video-top">
-        <div class="video-icon">▶</div>
-        <div class="lock">🔒</div>
-      </div>
-      <strong>Video ${i}</strong>
-      <span>Premium task · Coming soon</span>
-      <button disabled>COMING SOON</button>
+    const card = document.createElement("div");
+    card.className = "video";
+    card.innerHTML = `
+      <div class="number">▶</div>
+      <h3>Video ${i}</h3>
+      <p>Coming Soon</p>
+      <button disabled>LOCKED</button>
     `;
-
-    list.appendChild(item);
+    container.appendChild(card);
   }
 }
 
 async function loadAccount(user){
-  currentUser=user;
-  userRef=doc(db,"users",user.uid);
+  currentUser = user;
+  userRef = doc(db,"users",user.uid);
 
-  try{
-    const snap=await getDoc(userRef);
+  document.getElementById("userEmail").textContent =
+    "Logged in: " + user.email;
 
-    if(!snap.exists()){
-      document.getElementById("greeting").textContent="Account data not found";
-      return;
-    }
+  const snapshot = await getDoc(userRef);
 
-    const data=snap.data();
+  if(!snapshot.exists()){
+    document.getElementById("userEmail").textContent =
+      "Account information not found.";
+    return;
+  }
 
-    document.getElementById("greeting").textContent=
-      "Welcome, "+(data.name||user.displayName||"Member");
+  const data = snapshot.data();
 
-    document.getElementById("email").textContent=user.email;
+  const wallet = Number(data.walletBalance || 0);
+  const welcomeWallet = Number(data.welcomeWalletBalance || 0);
 
-    balance.textContent="$"+Number(data.demoWalletBalance||0).toFixed(2);
+  balanceElement.textContent =
+    "$" + (wallet + welcomeWallet).toFixed(2);
 
-    if(data.bonusClaimed!==true && Number(data.demoBonus)===50){
-      modal.style.display="flex";
-    }
-
-  }catch(error){
-    document.getElementById("email").textContent=
-      "Error loading account: "+error.message;
+  if(data.welcomeBonus === 50 && data.bonusClaimed !== true){
+    modal.style.display = "flex";
   }
 }
 
-collect.addEventListener("click",async()=>{
-  if(!userRef)return;
+collectBtn.addEventListener("click",async()=>{
+  if(!currentUser || !userRef) return;
 
-  collect.disabled=true;
-  collect.textContent="COLLECTING...";
-  status.textContent="";
+  collectBtn.disabled = true;
+  bonusStatus.textContent = "Processing...";
 
   try{
+    const snapshot = await getDoc(userRef);
+
+    if(!snapshot.exists()) throw new Error("Account not found.");
+
+    const data = snapshot.data();
+
+    if(data.welcomeBonus !== 50 || data.bonusClaimed === true){
+      throw new Error("Welcome bonus has already been claimed.");
+    }
+
     await updateDoc(userRef,{
-      demoWalletBalance:50,
-      bonusClaimed:true
+      bonusClaimed:true,
+      welcomeWalletBalance:50
     });
 
-    balance.textContent="$50.00";
-    modal.style.display="none";
+    balanceElement.textContent =
+      "$" + (Number(data.walletBalance || 0) + 50).toFixed(2);
+
+    bonusStatus.textContent = "Welcome credit added successfully!";
+    setTimeout(()=>{
+      modal.style.display = "none";
+    },1200);
 
   }catch(error){
-    status.textContent="Bonus could not be collected. Please try again.";
-    collect.disabled=false;
-    collect.textContent="COLLECT YOUR BONUS";
+    bonusStatus.textContent = error.message;
+    collectBtn.disabled = false;
   }
 });
 
-document.getElementById("logout").addEventListener("click",async()=>{
+document.getElementById("logoutBtn").addEventListener("click",async()=>{
   await signOut(auth);
-  window.location.href="login.html";
+  window.location.href = "login.html";
 });
 
 showVideos();
 
-onAuthStateChanged(auth,user=>{
-  if(user){
-    loadAccount(user);
-  }else{
-    window.location.href="login.html";
+onAuthStateChanged(auth,async(user)=>{
+  if(!user){
+    window.location.href = "login.html";
+    return;
+  }
+
+  try{
+    await loadAccount(user);
+  }catch(error){
+    document.getElementById("userEmail").textContent =
+      "Error loading account: " + error.message;
   }
 });
 </script>
