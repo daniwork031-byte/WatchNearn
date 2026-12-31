@@ -1,1 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | WatchNearn</title>
 
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#08090d;
+color:white;
+padding:20px;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin-bottom:30px;
+}
+
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#e6bb60}
+
+button{
+border:0;
+border-radius:8px;
+padding:12px 17px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.logout{
+background:#252525;
+color:#e8c778;
+border:1px solid #735925;
+}
+
+.heading{
+font-size:25px;
+color:#f4d58b;
+margin-bottom:8px;
+}
+
+.subtitle{
+color:#999;
+font-size:13px;
+margin-bottom:25px;
+}
+
+.panel{
+background:linear-gradient(145deg,#191919,#0d0d0d);
+border:1px solid #59451f;
+border-radius:14px;
+padding:20px;
+margin-bottom:18px;
+}
+
+.panel h3{
+color:#e8c778;
+margin-bottom:15px;
+font-size:17px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+}
+
+.stat{
+background:#211a0d;
+border:1px solid #735925;
+padding:17px;
+border-radius:10px;
+}
+
+.stat small{
+color:#c7ad77;
+font-size:11px;
+}
+
+.stat strong{
+display:block;
+font-size:25px;
+color:#f4d58b;
+margin-top:10px;
+}
+
+.message{
+color:#aaa;
+font-size:13px;
+line-height:1.6;
+}
+
+#adminContent{display:none}
+
+#accessMessage{
+text-align:center;
+padding:30px 10px;
+color:#e8c778;
+}
+
+@media(max-width:400px){
+body{padding:14px}
+.stats{gap:8px}
+.stat{padding:13px}
+.stat strong{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Watch<span>Nearn</span></div>
+<button class="logout" id="logout" style="display:none">Logout</button>
+</header>
+
+<div id="accessMessage">
+Verifying administrator access...
+</div>
+
+<div id="adminContent">
+
+<h2 class="heading">Admin Dashboard</h2>
+<p class="subtitle">Welcome to WatchNearn Administration</p>
+
+<div class="panel">
+<h3>Platform Overview</h3>
+
+<div class="stats">
+
+<div class="stat">
+<small>TOTAL USERS</small>
+<strong id="totalUsers">0</strong>
+</div>
+
+<div class="stat">
+<small>ADMIN STATUS</small>
+<strong style="font-size:18px">ACTIVE</strong>
+</div>
+
+</div>
+</div>
+
+<div class="panel">
+<h3>Account Information</h3>
+<p class="message" id="adminEmail"></p>
+<p class="message" id="adminUid" style="margin-top:10px;word-break:break-all"></p>
+</div>
+
+<div class="panel">
+<h3>Management</h3>
+<p class="message">
+Admin access verified successfully. User management and video management will be added in the next step.
+</p>
+</div>
+
+</div>
+
+<script type="module">
+
+import {
+initializeApp
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+getDocs
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+authDomain: "watchnearn-6dfea.firebaseapp.com",
+projectId: "watchnearn-6dfea",
+storageBucket: "watchnearn-6dfea.firebasestorage.app",
+messagingSenderId: "346155644974",
+appId: "1:346155644974:web:614fae08e29e19692487bf",
+measurementId: "G-5GT4ZQJ8P5"
+};
+
+const ADMIN_UID = "Ff1vJ0K6oxRit1YNzAtDFkzWkLZ2";
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const accessMessage = document.getElementById("accessMessage");
+const adminContent = document.getElementById("adminContent");
+const logoutButton = document.getElementById("logout");
+
+onAuthStateChanged(auth, async (user) => {
+
+if(!user){
+window.location.href = "login.html";
+return;
+}
+
+if(user.uid !== ADMIN_UID){
+
+accessMessage.textContent = "Access denied. Administrator only.";
+
+setTimeout(()=>{
+window.location.href = "dashboard.html";
+},2500);
+
+return;
+}
+
+try{
+
+accessMessage.textContent = "Administrator verified.";
+
+document.getElementById("adminEmail").textContent =
+"Admin Email: " + user.email;
+
+document.getElementById("adminUid").textContent =
+"Admin UID: " + user.uid;
+
+const usersSnapshot = await getDocs(collection(db,"users"));
+
+document.getElementById("totalUsers").textContent =
+usersSnapshot.size;
+
+adminContent.style.display = "block";
+logoutButton.style.display = "block";
+
+accessMessage.style.display = "none";
+
+}catch(error){
+
+accessMessage.textContent =
+"Error loading admin panel: " + error.message;
+
+}
+
+});
+
+logoutButton.addEventListener("click",async()=>{
+
+await signOut(auth);
+
+window.location.href = "login.html";
+
+});
+
+</script>
+
+</body>
+</html>
