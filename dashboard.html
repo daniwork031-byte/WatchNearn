@@ -23,16 +23,14 @@ h2{font-size:20px;color:#d6b35c;margin:22px 0 15px}
 .video p{font-size:12px;color:#999;margin-bottom:12px}
 .video button{background:#292929;color:#aaa;border:1px solid #444;padding:9px 12px;border-radius:6px;width:100%}
 
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal-box{width:100%;max-width:380px;background:#12243a;border:1px solid #318ee0;border-radius:16px;padding:30px 22px;text-align:center;box-shadow:0 0 35px #1688ee33}
-.gift-icon{font-size:48px;margin-bottom:12px}
-.modal-box h2{font-size:25px;margin:12px 0;color:#fff}
-.modal-box .message{color:#b5c6d9;font-size:14px;line-height:1.6}
-.bonus-amount{font-size:48px;font-weight:bold;color:#43b0ff;margin:18px 0;text-shadow:0 0 18px #1688ee66}
-.bonus-label{font-size:13px;color:#b5c6d9;letter-spacing:1px}
-.modal-box button{width:100%;padding:15px;margin-top:22px;background:#1688ee;color:white;border:0;border-radius:8px;font-weight:bold;font-size:16px}
+.modal{position:fixed;inset:0;background:#000e;display:none;align-items:center;justify-content:center;padding:20px;z-index:5}
+.modal-box{width:100%;max-width:350px;background:linear-gradient(145deg,#201a0d,#100e09);border:1px solid #d6b35c;border-radius:16px;padding:28px 22px;text-align:center;box-shadow:0 0 30px #d6b35c22}
+.modal-box h2{font-size:24px;margin:12px 0;color:#e5c46d}
+.bonus-amount{font-size:46px;font-weight:bold;color:#e5c46d;margin:15px;text-shadow:0 0 18px #d6b35c55}
+.modal-box p{font-size:12px;color:#c5aa69;line-height:1.6;letter-spacing:1px}
+.modal-box button{width:100%;padding:14px;margin-top:20px;background:linear-gradient(135deg,#e4c36c,#a77b25);color:#080808;border:0;border-radius:8px;font-weight:bold;font-size:15px;box-shadow:0 4px 15px #d6b35c33}
 .modal-box button:disabled{opacity:.6}
-.status{color:#70c1ff;font-size:13px;margin-top:12px}
+.status{color:#e5c46d;font-size:13px;margin-top:12px}
 @media(max-width:350px){.videos{grid-template-columns:1fr}}
 </style>
 </head>
@@ -55,12 +53,11 @@ h2{font-size:20px;color:#d6b35c;margin:22px 0 15px}
 
 <div class="modal" id="bonusModal">
 <div class="modal-box">
-<div class="gift-icon">🎁</div>
-<h2>Congratulations!</h2>
-<p class="message">Welcome to WatchNearn. Your welcome gift is ready.</p>
+<div style="font-size:40px">👑</div>
+<h2>Welcome to WatchNearn</h2>
 <div class="bonus-amount">$50</div>
-<p class="bonus-label">YOUR WELCOME BONUS</p>
-<button id="collectBtn">COLLECT BONUS</button>
+<p>ONE-TIME WELCOME BONUS</p>
+<button id="collectBtn">COLLECT YOUR BONUS</button>
 <div class="status" id="bonusStatus"></div>
 </div>
 </div>
