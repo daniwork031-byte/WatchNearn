@@ -1,1 +1,139 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up | WatchNearn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,sans-serif;
+background:#080f1c;color:white;
+min-height:100vh;display:flex;
+align-items:center;justify-content:center;padding:20px
+}
+.container{
+width:100%;max-width:420px;
+background:#101e31;border:1px solid #233c59;
+border-radius:15px;padding:32px 25px;
+box-shadow:0 15px 45px #0005
+}
+.logo{text-align:center;font-size:27px;font-weight:bold;margin-bottom:8px}
+.logo span{color:#269cff}
+.subtitle{text-align:center;color:#9aabc0;font-size:13px;margin-bottom:28px}
+label{display:block;font-size:13px;margin:15px 0 7px}
+input{
+width:100%;padding:13px;
+background:#081321;border:1px solid #29425e;
+border-radius:7px;color:white;outline:none
+}
+input:focus{border-color:#269cff}
+button{
+width:100%;padding:14px;margin-top:23px;
+background:#1688ee;color:white;border:0;
+border-radius:7px;font-size:15px;font-weight:bold;
+cursor:pointer
+}
+button:disabled{opacity:.6}
+.bottom{text-align:center;color:#9aabc0;font-size:13px;margin-top:22px}
+a{color:#269cff;text-decoration:none}
+.message{font-size:13px;margin-top:15px;text-align:center}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="logo">Watch<span>Nearn</span></div>
+<p class="subtitle">Create your personal account</p>
+
+<form id="signupForm">
+<label>Full Name</label>
+<input id="name" type="text" placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email" required>
+
+<label>Password</label>
+<input id="password" type="password" minlength="6" placeholder="Minimum 6 characters" required>
+
+<label>Confirm Password</label>
+<input id="confirm" type="password" minlength="6" placeholder="Confirm your password" required>
+
+<button id="submitBtn" type="submit">Create Account</button>
+<div id="message" class="message"></div>
+</form>
+
+<div class="bottom">
+Already have an account? <a href="login.html">Login</a>
+</div>
+<div class="bottom"><a href="index.html">← Back to Home</a></div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, updateProfile } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+// Replace these values with your own Firebase project configuration.
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_AUTH_DOMAIN",
+  projectId: "YOUR_PROJECT_ID",
+  storageBucket: "YOUR_STORAGE_BUCKET",
+  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+  appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const form = document.getElementById("signupForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitBtn");
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirm").value;
+
+  if (password !== confirm) {
+    message.style.color = "#ff6868";
+    message.textContent = "Passwords do not match.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating account...";
+
+  try {
+    const result = await createUserWithEmailAndPassword(auth,email,password);
+    await updateProfile(result.user,{displayName:name});
+
+    await setDoc(doc(db,"users",result.user.uid),{
+      uid:result.user.uid,
+      name:name,
+      email:email,
+      demoBonus:50,
+      walletBalance:0,
+      createdAt:serverTimestamp()
+    });
+
+    message.style.color = "#42d994";
+    message.textContent = "Account created successfully!";
+
+    window.location.href = "dashboard.html";
+
+  } catch(error) {
+    message.style.color = "#ff6868";
+    message.textContent = error.message;
+    button.disabled = false;
+    button.textContent = "Create Account";
+  }
+});
+</script>
+</body>
+</html>
