@@ -1,54 +1,191 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Watch Video | WatchNearn</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:white;font-family:Arial,sans-serif;padding:18px}
-.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
-.logo{font-size:23px;font-weight:bold;color:#d6b35c}
-.back{background:#222;color:#e5c46d;border:1px solid #8d6b2c;padding:9px 14px;border-radius:7px}
-h2{color:#e5c46d;margin-bottom:15px}
-.player{background:#151515;border:1px solid #8d6b2c;border-radius:14px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;margin-bottom:22px}
-.play-icon{font-size:48px;color:#d6b35c;margin-bottom:12px}
-.player p{color:#aaa;font-size:14px;line-height:1.6}
-.info{background:#151515;border:1px solid #333;border-radius:12px;padding:18px;margin-bottom:15px}
-.info h3{color:#d6b35c;margin-bottom:10px}
-.info p{font-size:14px;color:#aaa;line-height:1.7}
-.notice{color:#aaa;font-size:12px;line-height:1.6;margin-top:18px}
+
+body{
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+padding:18px;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+color:#d6b35c;
+}
+
+.back{
+background:#222;
+color:#e5c46d;
+border:1px solid #8d6b2c;
+padding:9px 14px;
+border-radius:7px;
+}
+
+h2{
+color:#e5c46d;
+margin-bottom:15px;
+}
+
+.player{
+background:#151515;
+border:1px solid #8d6b2c;
+border-radius:14px;
+overflow:hidden;
+width:100%;
+max-width:500px;
+margin:0 auto 22px;
+}
+
+video{
+width:100%;
+display:block;
+max-height:75vh;
+background:#000;
+}
+
+.placeholder{
+aspect-ratio:9/16;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.play-icon{
+font-size:48px;
+color:#d6b35c;
+margin-bottom:12px;
+}
+
+.placeholder p{
+color:#aaa;
+font-size:14px;
+line-height:1.6;
+}
+
+.info{
+background:#151515;
+border:1px solid #333;
+border-radius:12px;
+padding:18px;
+margin-bottom:15px;
+}
+
+.info h3{
+color:#d6b35c;
+margin-bottom:10px;
+}
+
+.info p{
+font-size:14px;
+color:#aaa;
+line-height:1.7;
+}
+
+.notice{
+color:#777;
+font-size:12px;
+line-height:1.6;
+margin-top:18px;
+}
 </style>
 </head>
+
 <body>
 
 <div class="header">
 <div class="logo">WatchNearn</div>
-<button class="back" onclick="location.href='dashboard.html'">← Dashboard</button>
+<button class="back" onclick="location.href='dashboard.html'">
+← Dashboard
+</button>
 </div>
 
 <h2 id="videoTitle">Video 1</h2>
 
-<div class="player">
-<div>
-<div class="play-icon">▶</div>
-<p>Video Coming Soon</p>
-<p>New content will be available here.</p>
-</div>
-</div>
+<div class="player" id="videoPlayer"></div>
 
 <div class="info">
 <h3>Video Information</h3>
-<p>Video content will be added soon. Please check back later.</p>
+<p id="videoInfo">Loading video...</p>
 </div>
 
-<p class="notice">WatchNearn video content will be available when genuine video sources are added.</p>
+<p class="notice">
+WatchNearn Promotional Videos
+</p>
 
 <script>
 const params=new URLSearchParams(window.location.search);
 const videoNumber=parseInt(params.get("video"))||1;
-if(videoNumber>=1&&videoNumber<=20){
-document.getElementById("videoTitle").textContent="Video "+videoNumber;
+
+const title=document.getElementById("videoTitle");
+const player=document.getElementById("videoPlayer");
+const info=document.getElementById("videoInfo");
+
+if(videoNumber>=1 && videoNumber<=20){
+
+title.textContent="Video "+videoNumber;
+
+if(videoNumber===1){
+
+const video=document.createElement("video");
+
+video.controls=true;
+video.playsInline=true;
+video.preload="metadata";
+
+const source=document.createElement("source");
+source.src="VID-20261229-WA0019.mp4";
+source.type="video/mp4";
+
+video.appendChild(source);
+player.appendChild(video);
+
+info.textContent="Product Promotional Video 1";
+
+}else{
+
+player.innerHTML=`
+<div class="placeholder">
+<div>
+<div class="play-icon">▶</div>
+<p>Video Coming Soon</p>
+<p>New promotional content will be available here.</p>
+</div>
+</div>
+`;
+
+info.textContent="Video "+videoNumber+" is coming soon.";
+
+}
+
+}else{
+
+title.textContent="Video Not Found";
+
+player.innerHTML=`
+<div class="placeholder">
+<p>Invalid video number.</p>
+</div>
+`;
+
+info.textContent="Please return to the dashboard.";
 }
 </script>
 
