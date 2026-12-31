@@ -1,135 +1,282 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WatchNearn | Video Rewards Platform</title>
+<title>WatchNearn | Premium Video Platform</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
 font-family:Arial,sans-serif;
-background:#080f1c;color:white;
-min-height:100vh;display:flex;flex-direction:column
+background:#08090d;
+color:white;
+min-height:100vh;
+display:flex;
+flex-direction:column;
 }
+
 header{
-background:#0d192b;border-bottom:1px solid #203751;
-padding:20px 7%;display:flex;
-justify-content:space-between;align-items:center
+background:#101010;
+border-bottom:1px solid #59451f;
+padding:20px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
-.logo{font-size:25px;font-weight:bold}
-.logo span{color:#269cff}
-nav{display:flex;gap:25px}
-nav a{color:#b9c8d9;text-decoration:none;font-size:14px}
-.buttons{display:flex;gap:10px}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+color:white;
+}
+
+.logo span{color:#e6bb60}
+
+nav{
+display:flex;
+gap:25px;
+}
+
+nav a{
+color:#c4b99f;
+text-decoration:none;
+font-size:14px;
+}
+
+nav a:hover{color:#f4d17c}
+
+.buttons{
+display:flex;
+gap:10px;
+}
+
 .btn{
-padding:12px 22px;border-radius:7px;
-text-decoration:none;font-weight:bold;font-size:14px;
-display:inline-block;transition:.3s
+padding:12px 22px;
+border-radius:7px;
+text-decoration:none;
+font-weight:bold;
+font-size:14px;
+display:inline-block;
+transition:.3s;
 }
+
 .btn:hover{transform:translateY(-3px)}
-.login{border:1px solid #269cff;color:#269cff}
-.signup{background:#1688ee;color:white}
+
+.login{
+border:1px solid #b58b36;
+color:#e8c778;
+background:transparent;
+}
+
+.signup{
+background:linear-gradient(100deg,#a97824,#f4d17c,#b48632);
+color:#170f03;
+border:1px solid #d9ae58;
+}
+
 main{
-width:100%;max-width:1100px;margin:auto;
-padding:90px 25px;display:flex;
-align-items:center;justify-content:space-between;gap:40px
+width:100%;
+max-width:1100px;
+margin:auto;
+padding:90px 25px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
 }
-.content{max-width:600px;animation:show 1s ease}
+
+.content{
+max-width:600px;
+animation:show 1s ease;
+}
+
 .tag{
-background:#122d4c;color:#48b1ff;
-padding:8px 15px;border-radius:30px;
-font-size:12px;display:inline-block;margin-bottom:25px
+background:#211a0d;
+border:1px solid #735925;
+color:#e8c778;
+padding:9px 16px;
+border-radius:30px;
+font-size:11px;
+letter-spacing:2px;
+display:inline-block;
+margin-bottom:25px;
 }
-h1{font-size:clamp(38px,6vw,62px);line-height:1.15}
-h1 span{color:#269cff}
+
+h1{
+font-size:clamp(38px,6vw,62px);
+line-height:1.15;
+}
+
+h1 span{
+background:linear-gradient(100deg,#fff0b5,#e6bb60,#a97824);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
 .content p{
-color:#aab9cd;font-size:16px;
-line-height:1.8;margin:22px 0 30px
+color:#aaa18e;
+font-size:16px;
+line-height:1.8;
+margin:22px 0 30px;
 }
-.hero-buttons{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero-buttons{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
 .visual{
-width:290px;min-width:250px;
-background:linear-gradient(145deg,#173858,#101c30);
-border:1px solid #285174;border-radius:20px;
-padding:40px 25px;text-align:center;
-animation:float 4s infinite ease-in-out
+width:290px;
+min-width:250px;
+background:linear-gradient(145deg,#211a0d,#101010 65%,#30220b);
+border:1px solid #98722d;
+border-radius:20px;
+padding:40px 25px;
+text-align:center;
+box-shadow:0 10px 40px rgba(199,155,65,.10);
+animation:float 4s infinite ease-in-out;
 }
+
 .play{
-width:85px;height:85px;border-radius:50%;
-background:#1688ee;margin:0 auto 20px;
-display:grid;place-items:center;font-size:35px
+width:85px;
+height:85px;
+border-radius:50%;
+background:linear-gradient(135deg,#a97824,#f4d17c,#b48632);
+color:#1b1305;
+margin:0 auto 20px;
+display:grid;
+place-items:center;
+font-size:35px;
+box-shadow:0 0 30px rgba(226,182,92,.22);
 }
-.visual h2{font-size:22px;margin-bottom:10px}
-.visual p{color:#aab9cd;font-size:13px;line-height:1.6}
+
+.visual h2{
+font-size:22px;
+margin-bottom:10px;
+color:#f4d58b;
+}
+
+.visual p{
+color:#aaa18e;
+font-size:13px;
+line-height:1.6;
+}
+
 footer{
-margin-top:auto;background:#060b14;
-border-top:1px solid #1b2a3c;
-padding:25px;text-align:center;color:#8292a7;font-size:12px
+margin-top:auto;
+background:#060606;
+border-top:1px solid #352a17;
+padding:25px;
+text-align:center;
+color:#827967;
+font-size:12px;
 }
+
 @keyframes float{
 50%{transform:translateY(-12px)}
 }
+
 @keyframes show{
 from{opacity:0;transform:translateY(20px)}
 to{opacity:1;transform:translateY(0)}
 }
+
 @media(max-width:700px){
 header{padding:17px 15px}
 nav{display:none}
-main{flex-direction:column;text-align:center;padding:65px 20px}
+main{
+flex-direction:column;
+text-align:center;
+padding:65px 20px;
+}
 .content p{font-size:14px}
 .hero-buttons{justify-content:center}
-.visual{width:100%;max-width:290px}
+.visual{
+width:100%;
+max-width:290px;
+}
+}
+
+@media(max-width:360px){
+.logo{font-size:21px}
+.btn{padding:11px 14px;font-size:12px}
+.buttons{gap:7px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
+
 <div class="logo">Watch<span>Nearn</span></div>
+
 <nav>
 <a href="#home">Home</a>
 <a href="#about">About</a>
 <a href="#contact">Support</a>
 </nav>
+
 <div class="buttons">
 <a href="login.html" class="btn login">Login</a>
 <a href="signup.html" class="btn signup">Sign Up</a>
 </div>
+
 </header>
 
 <main id="home">
+
 <div class="content">
-<div class="tag">WELCOME TO WATCHNEARN</div>
-<h1>Watch Videos.<br><span>Explore Opportunities.</span></h1>
+
+<div class="tag">★ WELCOME TO WATCHNEARN</div>
+
+<h1>
+Watch Videos.<br>
+<span>Explore Opportunities.</span>
+</h1>
+
 <p>
 Welcome to WatchNearn, a modern video advertising
 platform. Create your personal account, access
 available advertising videos and track your
 verified campaign rewards.
 </p>
+
 <div class="hero-buttons">
 <a href="signup.html" class="btn signup">Create Account →</a>
 <a href="login.html" class="btn login">Login</a>
 </div>
+
 </div>
 
 <div class="visual">
+
 <div class="play">▶</div>
+
 <h2>WatchNearn</h2>
+
 <p>Your personal video advertising platform.</p>
+
 </div>
+
 </main>
 
 <footer id="contact">
+
 <div class="logo">Watch<span>Nearn</span></div>
+
 <p style="margin-top:12px">
 Professional Video Advertising Platform
 </p>
+
 <p style="margin-top:10px">
 © 2026 WatchNearn. All Rights Reserved.
 </p>
+
 </footer>
 
 </body>
