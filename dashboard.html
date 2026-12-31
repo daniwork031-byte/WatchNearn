@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -24,14 +23,143 @@ button{cursor:pointer;border:0;border-radius:7px;padding:12px 18px;font-weight:b
 .video button{background:#1688ee;color:white;width:100%;margin-top:13px}
 .video button:disabled{background:#31506e}
 .note{color:#91a9c5;font-size:12px;margin-top:20px;line-height:1.6}
-.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
-.modal-box{width:100%;max-width:380px;background:#12243a;border:1px solid #318ee0;border-radius:16px;padding:30px 22px;text-align:center}
-.gift{font-size:42px;margin-bottom:15px}
-.modal-box h2{font-size:24px;margin-bottom:12px}
-.bonus{font-size:42px;color:#43b0ff;font-weight:bold;margin:18px 0}
-.modal-box p{color:#b5c6d9;line-height:1.6;font-size:14px}
-.collect{background:#1688ee;color:white;width:100%;margin-top:22px;font-size:16px}
+
+/* PREMIUM BONUS POPUP */
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.88);
+backdrop-filter:blur(9px);
+display:none;
+align-items:center;
+justify-content:center;
+padding:18px;
+z-index:10;
+}
+
+.modal-box{
+width:100%;
+max-width:390px;
+position:relative;
+overflow:hidden;
+background:linear-gradient(145deg,#171717,#090909 65%,#201907);
+border:1px solid #b58b36;
+border-radius:20px;
+padding:32px 23px;
+text-align:center;
+box-shadow:0 0 35px rgba(218,169,65,.18),inset 0 0 25px rgba(218,169,65,.06);
+animation:popup .65s ease;
+}
+
+.modal-box:before{
+content:"";
+position:absolute;
+top:0;
+left:10%;
+width:80%;
+height:1px;
+background:linear-gradient(90deg,transparent,#ffe6a0,transparent);
+}
+
+@keyframes popup{
+from{opacity:0;transform:translateY(35px) scale(.92)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.vip-label{
+display:inline-block;
+color:#f7d98d;
+border:1px solid #98702b;
+border-radius:30px;
+padding:7px 17px;
+font-size:11px;
+letter-spacing:3px;
+font-weight:bold;
+margin-bottom:23px;
+}
+
+.gift{
+font-size:54px;
+margin-bottom:15px;
+filter:drop-shadow(0 0 12px rgba(255,196,70,.5));
+animation:giftGlow 2s infinite alternate;
+}
+
+@keyframes giftGlow{
+from{transform:scale(1)}
+to{transform:scale(1.08)}
+}
+
+.modal-box h2{
+color:#fff1ce;
+font-size:25px;
+letter-spacing:1px;
+margin-bottom:12px;
+}
+
+.modal-box p{
+color:#bcb4a2;
+line-height:1.7;
+font-size:14px;
+}
+
+.bonus{
+font-size:62px;
+font-weight:900;
+margin:23px 0;
+background:linear-gradient(180deg,#fff1b5,#e9b84f,#a97722);
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+text-shadow:0 5px 20px rgba(226,174,64,.15);
+}
+
+.bonus-caption{
+color:#e4c77f!important;
+font-size:12px!important;
+letter-spacing:2px;
+}
+
+.collect{
+position:relative;
+overflow:hidden;
+background:linear-gradient(100deg,#a97824,#f4d17c,#b48632);
+color:#160f03;
+width:100%;
+margin-top:25px;
+font-size:16px;
+padding:16px;
+border-radius:9px;
+letter-spacing:1px;
+box-shadow:0 5px 22px rgba(215,164,60,.22);
+}
+
+.collect:after{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:50%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+transform:skewX(-25deg);
+animation:shine 3s infinite;
+}
+
+@keyframes shine{
+0%{left:-100%}
+55%,100%{left:150%}
+}
+
+.collect:disabled{opacity:.65;cursor:wait}
+
 #status{margin-top:14px;font-size:13px;color:#ff8585}
+
+@media(max-width:400px){
+.modal-box{padding:27px 18px}
+.modal-box h2{font-size:22px}
+.bonus{font-size:55px}
+}
 </style>
 </head>
 <body>
@@ -59,13 +187,26 @@ Video rewards will only be credited after genuine advertiser activity is verifie
 
 <div class="modal" id="bonusModal">
 <div class="modal-box">
+
+<div class="vip-label">★ EXCLUSIVE WELCOME GIFT ★</div>
+
 <div class="gift">🎁</div>
-<h2>Congratulations!</h2>
-<p>Welcome to WatchNearn. Your welcome gift is ready.</p>
+
+<h2>CONGRATULATIONS!</h2>
+
+<p>Welcome to WatchNearn.<br>
+Your exclusive welcome reward is ready.</p>
+
 <div class="bonus">$50</div>
-<p>Collect your one-time demo welcome bonus.</p>
-<button class="collect" id="collect">Collect Bonus</button>
+
+<p class="bonus-caption">ONE-TIME DEMO WELCOME BONUS</p>
+
+<button class="collect" id="collect">
+COLLECT YOUR BONUS
+</button>
+
 <div id="status"></div>
+
 </div>
 </div>
 
@@ -135,7 +276,7 @@ collect.addEventListener("click",async()=>{
   if(!userRef)return;
 
   collect.disabled=true;
-  collect.textContent="Collecting...";
+  collect.textContent="COLLECTING...";
   status.textContent="";
 
   try{
@@ -149,7 +290,7 @@ collect.addEventListener("click",async()=>{
   }catch(error){
     status.textContent="Bonus could not be collected. Please try again.";
     collect.disabled=false;
-    collect.textContent="Collect Bonus";
+    collect.textContent="COLLECT YOUR BONUS";
   }
 });
 
