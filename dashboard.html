@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | WatchNearn</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#080f1c;color:white;padding:20px}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:25px}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#269cff}
+button{cursor:pointer;border:0;border-radius:7px;padding:12px 18px;font-weight:bold}
+.logout{background:#26374c;color:white}
+.welcome{color:#a9bad0;margin-bottom:20px}
+.wallet{background:linear-gradient(120deg,#123e68,#1269b5);padding:24px;border-radius:14px;margin-bottom:25px}
+.wallet small{color:#d4e7ff}
+.balance{font-size:32px;font-weight:bold;margin-top:8px}
+.section{font-size:20px;margin:25px 0 15px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.video{background:#101e31;border:1px solid #233c59;padding:18px;border-radius:10px}
+.video span{display:block;color:#91a9c5;font-size:13px;margin-top:8px}
+.video button{background:#1688ee;color:white;width:100%;margin-top:13px}
+.video button:disabled{background:#31506e}
+.note{color:#91a9c5;font-size:12px;margin-top:20px;line-height:1.6}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.modal-box{width:100%;max-width:380px;background:#12243a;border:1px solid #318ee0;border-radius:16px;padding:30px 22px;text-align:center}
+.gift{font-size:42px;margin-bottom:15px}
+.modal-box h2{font-size:24px;margin-bottom:12px}
+.bonus{font-size:42px;color:#43b0ff;font-weight:bold;margin:18px 0}
+.modal-box p{color:#b5c6d9;line-height:1.6;font-size:14px}
+.collect{background:#1688ee;color:white;width:100%;margin-top:22px;font-size:16px}
+#status{margin-top:14px;font-size:13px;color:#ff8585}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">Watch<span>Nearn</span></div>
+<button class="logout" id="logout">Logout</button>
+</header>
+
+<h2 id="greeting">Welcome!</h2>
+<p class="welcome" id="email">Loading account...</p>
+
+<div class="wallet">
+<small>DEMO WALLET BALANCE</small>
+<div class="balance" id="balance">$0.00</div>
+</div>
+
+<h3 class="section">Available Videos</h3>
+<div class="videos" id="videos"></div>
+
+<p class="note">
+Welcome bonus is demo credit only. It is not real money and cannot be withdrawn.
+Video rewards will only be credited after genuine advertiser activity is verified.
+</p>
+
+<div class="modal" id="bonusModal">
+<div class="modal-box">
+<div class="gift">🎁</div>
+<h2>Congratulations!</h2>
+<p>Welcome to WatchNearn. Your welcome gift is ready.</p>
+<div class="bonus">$50</div>
+<p>Collect your one-time demo welcome bonus.</p>
+<button class="collect" id="collect">Collect Bonus</button>
+<div id="status"></div>
+</div>
+</div>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import {getFirestore,doc,getDoc,updateDoc} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDYUecDFLunyojH1qDt-bBQuGR30dEq7Us",
+  authDomain: "watchnearn-6dfea.firebaseapp.com",
+  projectId: "watchnearn-6dfea",
+  storageBucket: "watchnearn-6dfea.firebasestorage.app",
+  messagingSenderId: "346155644974",
+  appId: "1:346155644974:web:614fae08e29e19692487bf",
+  measurementId: "G-5GT4ZQJ8P5"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+
+let currentUser=null;
+let userRef=null;
+
+const modal=document.getElementById("bonusModal");
+const balance=document.getElementById("balance");
+const status=document.getElementById("status");
+const collect=document.getElementById("collect");
+
+function showVideos(){
+  const list=document.getElementById("videos");
+  for(let i=1;i<=20;i++){
+    const item=document.createElement("div");
+    item.className="video";
+    item.innerHTML=`<strong>Video ${i}</strong><span>Coming soon</span><button disabled>Unavailable</button>`;
+    list.appendChild(item);
+  }
+}
+
+async function loadAccount(user){
+  currentUser=user;
+  userRef=doc(db,"users",user.uid);
+
+  try{
+    const snap=await getDoc(userRef);
+    if(!snap.exists()){
+      document.getElementById("greeting").textContent="Account data not found";
+      return;
+    }
+
+    const data=snap.data();
+    document.getElementById("greeting").textContent="Welcome, "+(data.name||user.displayName||"Member");
+    document.getElementById("email").textContent=user.email;
+
+    balance.textContent="$"+Number(data.demoWalletBalance||0).toFixed(2);
+
+    if(data.bonusClaimed!==true && Number(data.demoBonus)===50){
+      modal.style.display="flex";
+    }
+  }catch(error){
+    document.getElementById("email").textContent="Error loading account: "+error.message;
+  }
+}
+
+collect.addEventListener("click",async()=>{
+  if(!userRef)return;
+
+  collect.disabled=true;
+  collect.textContent="Collecting...";
+  status.textContent="";
+
+  try{
+    await updateDoc(userRef,{
+      demoWalletBalance:50,
+      bonusClaimed:true
+    });
+
+    balance.textContent="$50.00";
+    modal.style.display="none";
+  }catch(error){
+    status.textContent="Bonus could not be collected. Please try again.";
+    collect.disabled=false;
+    collect.textContent="Collect Bonus";
+  }
+});
+
+document.getElementById("logout").addEventListener("click",async()=>{
+  await signOut(auth);
+  window.location.href="login.html";
+});
+
+showVideos();
+
+onAuthStateChanged(auth,user=>{
+  if(user){
+    loadAccount(user);
+  }else{
+    window.location.href="login.html";
+  }
+});
+</script>
+</body>
+</html>
